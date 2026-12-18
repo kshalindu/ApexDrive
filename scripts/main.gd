@@ -193,8 +193,8 @@ func _add_button(parent: Control, caption: String, action: String) -> void:
 func _process(_delta: float) -> void:
 	if car == null:
 		return
-	var gas := pressed["gas"] or Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)
-	var brake := pressed["brake"] or Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN)
+	var gas: bool = pressed["gas"] or Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)
+	var brake: bool = pressed["brake"] or Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN)
 	var steer := float(pressed["right"] or Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT)) - float(pressed["left"] or Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT))
 	car.set_drive_input(gas, brake, steer, Input.is_key_pressed(KEY_SPACE))
 	speed_label.text = "APEX DRIVE  |  %03d KM/H" % int(absf(car.current_speed) * 3.6)
