@@ -1,0 +1,16 @@
+name: Validate Godot project
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import and validate project
+        run: godot --headless --path . --editor --quit
