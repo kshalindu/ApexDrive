@@ -39,6 +39,15 @@ func _build_world() -> void:
 	ground.position.y = -0.12
 	add_child(ground)
 
+	var ground_body := StaticBody3D.new()
+	ground_body.position.y = -0.22
+	var ground_collision := CollisionShape3D.new()
+	var ground_shape := BoxShape3D.new()
+	ground_shape.size = Vector3(900, 0.2, 900)
+	ground_collision.shape = ground_shape
+	ground_body.add_child(ground_collision)
+	add_child(ground_body)
+
 	_build_circuit()
 
 func _build_circuit() -> void:
@@ -88,6 +97,13 @@ func _build_car() -> void:
 	car.position = Vector3(0, 1.0, -72.0)
 	add_child(car)
 
+	var car_collision := CollisionShape3D.new()
+	var car_shape := BoxShape3D.new()
+	car_shape.size = Vector3(2.0, 0.9, 4.1)
+	car_collision.shape = car_shape
+	car_collision.position.y = 0.65
+	car.add_child(car_collision)
+
 	var body := MeshInstance3D.new()
 	var body_mesh := BoxMesh.new()
 	body_mesh.size = Vector3(2.1, 0.65, 4.4)
@@ -111,6 +127,22 @@ func _build_car() -> void:
 	cabin.material_override = glass
 	cabin.position = Vector3(0, 1.25, -0.15)
 	car.add_child(cabin)
+
+	var wheel_material := StandardMaterial3D.new()
+	wheel_material.albedo_color = Color(0.012, 0.014, 0.018)
+	wheel_material.roughness = 0.82
+	for x in [-1.05, 1.05]:
+		for z in [-1.35, 1.35]:
+			var wheel := MeshInstance3D.new()
+			var wheel_mesh := CylinderMesh.new()
+			wheel_mesh.top_radius = 0.42
+			wheel_mesh.bottom_radius = 0.42
+			wheel_mesh.height = 0.28
+			wheel.mesh = wheel_mesh
+			wheel.material_override = wheel_material
+			wheel.position = Vector3(x, 0.38, z)
+			wheel.rotation_degrees.z = 90
+			car.add_child(wheel)
 
 	var camera := Camera3D.new()
 	camera.position = Vector3(0, 4.2, 8.8)
